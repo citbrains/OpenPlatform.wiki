@@ -1,0 +1,71 @@
+Raspberry PI 3 の設定
+-
+191231 暫定バージョン（現在メモ書き程度）
+
+作業
+
+１）Raspbian 2016/09/28(1.4GB)をダウンロード  
+http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/raspbian-2016-09-28/
+
+２）SDカードをフォーマット  
+SD Card Fomatterを使用
+
+３）DD for windowsを使用して書き込み
+
+４）無事起動
+
+■エディタのインストール（後の作業を行いやすくするため）  
+```sudo apt-get install vim```
+
+■ユーザの追加
+```
+sudo adduser cit
+sudo vi /etc/sudoers
+・以下を文末に追加
+cit ALL=(ALL) NOPASSWD: ALL
+```
+
+■rootのパスワードを設定
+```
+sudo passwd root
+cit161 (ロボットの番号)
+```
+
+■自動ログイン
+```
+sudo vi /etc/lightdm/lightdm.conf
+以下を記述 デフォルトではpiが自動ログインになっている
+autologin-user=cit
+autologin-user-timeout=0
+```
+
+■VINOの設定  
+以下に従って設定
+http://fishrimper.blogspot.jp/2016/04/raspberry-pi-3-vino-vnc.html
+```
+sudo apt-get install vino
+sudo apt-get install dconf-editor
+
+DISPLAY=:0.0 dconf-editor
+dconfEditor の左側のツリーの画面で org -> gnome -> desktop -> remote-access をクリック
+prompt-enabled のチェックを外す
+require-encryption のチェックを外す
+
+mkdir -p /home/pi/.config/autostart/
+vi /home/cit/.config/autostart/vino.desktop
+
+[Desktop Entry]
+Encoding=UTF-8
+Type=Application
+Name=VINO
+Comment=
+Exec=/usr/lib/vino/vino-server
+StartupNotify=false
+Terminal=false
+Hidden=false
+```
+■後はロボカップのインストール手順に従う
+https://github.com/citbrains/citbrains_humanoid/wiki/Ubuntu%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E9%96%A2%E9%80%A3
+
+raspberryp piの設定  
+https://www.ramuda.co.jp/techlabo/archives/537
