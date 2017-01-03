@@ -74,15 +74,15 @@ CMakeList.txtの以下の記述をコメントアウト
 
 ■カメラの接続及び設定  
 https://www.raspberrypi.org/documentation/usage/camera/README.md  
-'''
-sudo raspi-config
-5 Interfacing optionを選択
-P1 CameraをEnableに変更
-'''
+```
+sudo raspi-config  
+5 Interfacing optionを選択  
+P1 CameraをEnableに変更  
+```
 
 ■以下に基づきカメラを通常のデバイスのように使用できるようにする．  
 https://goo.gl/5QiX12
 
-■guvcviewのインストール
-```sudo apt-get install guvcview```
+■guvcviewのインストール  
+```sudo apt-get install guvcview```  
 ※ロボカップの画像処理は動作したが，guvcviewでは表示できなかった．
