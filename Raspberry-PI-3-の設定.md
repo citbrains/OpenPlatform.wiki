@@ -70,7 +70,9 @@ https://www.ramuda.co.jp/techlabo/archives/537
 
 ■ビルドエラーへの対処  
 CMakeList.txtの以下の記述をコメントアウト  
-```SET (CMAKE_CXX_FLAGS "-march=native")```
+```
+SET (CMAKE_CXX_FLAGS "-march=native")
+```
 
 ■カメラの接続及び設定  
 https://www.raspberrypi.org/documentation/usage/camera/README.md  
@@ -84,5 +86,7 @@ P1 CameraをEnableに変更
 https://goo.gl/5QiX12
 
 ■guvcviewのインストール  
-```sudo apt-get install guvcview```  
+```
+sudo apt-get install guvcview
+```  
 ※ロボカップの画像処理は動作したが，guvcviewでは表示できなかった．
