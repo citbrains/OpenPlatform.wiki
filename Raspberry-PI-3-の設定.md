@@ -69,11 +69,11 @@ raspberryp piの設定
 https://www.ramuda.co.jp/techlabo/archives/537
 
 ■ビルドエラーへの対処  
-CMakeList.txtの以下の記述をコメントアウト
+CMakeList.txtの以下の記述をコメントアウト  
 ```SET (CMAKE_CXX_FLAGS "-march=native")```
 
 ■カメラの接続及び設定  
-https://www.raspberrypi.org/documentation/usage/camera/README.md
+https://www.raspberrypi.org/documentation/usage/camera/README.md  
 '''
 sudo raspi-config
 5 Interfacing optionを選択
