@@ -90,3 +90,6 @@ https://goo.gl/5QiX12
 sudo apt-get install guvcview
 ```  
 ※ロボカップの画像処理は動作したが，guvcviewでは表示できなかった．
+
+■libftdiのインストール
+sudo apt-get install libftdi-dev
