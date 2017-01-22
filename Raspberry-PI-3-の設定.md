@@ -92,4 +92,19 @@ sudo apt-get install guvcview
 ※ロボカップの画像処理は動作したが，guvcviewでは表示できなかった．
 
 ■libftdiのインストール
+```
 sudo apt-get install libftdi-dev
+```
+
+■無線LANの接続
+```
+sudo iwlist wlan0 scan
+```
+でアクセスポイントのリストが表示される．  
+```
+/etc/wpa_supplicant/wpa_supplicant.conf
+```
+にアクセスポイントの情報を記載する．
+```
+sudo reboot
+```
