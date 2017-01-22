@@ -144,3 +144,9 @@ pool ntp.nict.jp iburst
 内容を書き換え
 
 `dwc_otg.lpm_enable=0 console=tty1 console=serial0,115200 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair`
+
+■カメラのチェック用ソフト
+sudo apt-get install luvcview
+
+■video0が見当たらない時の
+sudo modprobe bcm2835_v4l2
