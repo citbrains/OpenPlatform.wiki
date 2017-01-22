@@ -122,3 +122,12 @@ sudo reboot
 interface wlan0
 static ip_address=192.168.100.161/24
 ```
+
+■時計合わせ
+```
+sudo vi /etc/ntp.conf
+```
+以下を追加
+```
+pool ntp.nict.jp iburst
+```
