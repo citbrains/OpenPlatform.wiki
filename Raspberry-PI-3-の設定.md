@@ -131,3 +131,15 @@ sudo vi /etc/ntp.conf
 ```
 pool ntp.nict.jp iburst
 ```
+
+1./boot/config.txtを編集する
+
+末尾にこの行を追記
+
+`dtoverlay=pi3-miniuart-bt`
+
+2./boot/cmdline.txtを編集する
+
+内容を書き換え
+
+`dwc_otg.lpm_enable=0 console=tty1 console=serial0,115200 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair`
