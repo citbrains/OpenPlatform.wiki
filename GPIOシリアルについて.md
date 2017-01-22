@@ -23,4 +23,4 @@ GPIOのシリアルをmini-uartから切り替える操作を行うとカーネ�
 
 内容を書き換え
 
-`dwc_otg.lpm_enable=0 rpitestmode=1 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait fsck.repair`
+`otg.lpm_enable=0 rpitestmode=1 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles`
