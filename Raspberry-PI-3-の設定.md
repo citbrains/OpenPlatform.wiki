@@ -108,3 +108,9 @@ sudo iwlist wlan0 scan
 ```
 sudo reboot
 ```
+
+/etc/dhcpcd.confに以下を追記
+```
+interface wlan0
+static ip_address=192.168.100.161/24
+```
