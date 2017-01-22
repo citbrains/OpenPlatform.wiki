@@ -62,6 +62,14 @@ StartupNotify=false
 Terminal=false
 Hidden=false
 ```
+
+■解像度の変更
+```
+sudo nano /boot/config.txt
+```
+framebuffer_width=1280
+framebuffer_height=1024
+
 ■後はロボカップのインストール手順に従う
 https://github.com/citbrains/citbrains_humanoid/wiki/Ubuntu%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E9%96%A2%E9%80%A3
 
