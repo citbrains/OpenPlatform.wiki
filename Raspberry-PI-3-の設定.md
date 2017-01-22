@@ -132,6 +132,7 @@ sudo vi /etc/ntp.conf
 pool ntp.nict.jp iburst
 ```
 
+■GPIOのシリアル設定(注OSバージョンによってはカーネルパニックを起こします)
 1./boot/config.txtを編集する
 
 末尾にこの行を追記
