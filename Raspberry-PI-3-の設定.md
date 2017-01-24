@@ -150,4 +150,5 @@ pool ntp.nict.jp iburst
 sudo apt-get install luvcview
 
 ■video0が見当たらない時の
-sudo modprobe bcm2835_v4l2
+sudo modprobe bcm2835_v4l2  
+/etc/modules に bcm2835_v4l2 を追加
