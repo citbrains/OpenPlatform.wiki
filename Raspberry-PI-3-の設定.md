@@ -93,12 +93,6 @@ P1 CameraをEnableに変更
 ■以下に基づきカメラを通常のデバイスのように使用できるようにする．  
 https://goo.gl/5QiX12
 
-■guvcviewのインストール  
-```
-sudo apt-get install guvcview
-```  
-※ロボカップの画像処理は動作したが，guvcviewでは表示できなかった．
-
 ■libftdiのインストール
 ```
 sudo apt-get install libftdi-dev
@@ -148,7 +142,14 @@ pool ntp.nict.jp iburst
 
 ■カメラのチェック用ソフト
 sudo apt-get install luvcview
+※一度実行するとデバイスが開放されない．
 
-■video0が見当たらない時の
-sudo modprobe bcm2835_v4l2  
+■video0を起動時に認識  
 /etc/modules に bcm2835_v4l2 を追加
+
+■カメラの向きを反転  
+/rc.localのexit 0の前に以下を追加
+```
+v4l2-ctl --set-ctrl horizontal_flip=1
+v4l2-ctl --set-ctrl vertical_flip=1
+```
