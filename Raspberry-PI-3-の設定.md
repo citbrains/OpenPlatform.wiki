@@ -144,6 +144,7 @@ pool ntp.nict.jp iburst
 内容を書き換え
 
 `dwc_otg.lpm_enable=0 console=tty1 console=serial0,115200 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline fsck.repair`
+↑ここらへんの設定で起動しなくなることがある．もう少し検討の余地あり．
 
 ■カメラのチェック用ソフト
 sudo apt-get install luvcview
