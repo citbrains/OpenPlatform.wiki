@@ -1,3 +1,7 @@
+内部のメンバ向けの情報です．
+外部の方は一部データにアクセスできません．
+（公開バージョンを現在開発中，2018年公開予定）
+
 ■準備するもの  
 
 必須
@@ -36,19 +40,20 @@ http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/raspbian-2016-09-28/
 
 ・Rasberry PIの設定
 
-７）`sudo raspi-config`と入力
-[5 Interfacing option]->[Change Locale]->[ja_JP.UTF-8]を選択
-[5 Interfacing option]->[Change Timezone]->[ASIA]->[Tokyo]を選択
-[5 Interfacing option]->[Change Wi-fi Country]->[JP]を選択
-[6 Enable Camera]->[Yes]を選択
+７）`sudo raspi-config`と入力  
+[5 Interfacing option]->[Change Locale]->[ja_JP.UTF-8]を選択  
+[5 Interfacing option]->[Change Timezone]->[ASIA]->[Tokyo]を選択  
+[5 Interfacing option]->[Change Wi-fi Country]->[JP]を選択  
+[6 Enable Camera]->[Yes]を選択  
 
 ・無線LANの接続
+
 ８）右上のアイコンをクリックして接続できるようであれば９）は無視する．
 
 ９）無線LANの手動設定
 ```
 sudo iwlist wlan0 scan
-```j
+```
 でアクセスポイントのリストが表示される．  
 ```
 
@@ -71,7 +76,9 @@ network={
 ```
 
 10）エディタのインストール（後の作業を行いやすくするため）  
-```sudo apt-get install vim```
+```
+sudo apt-get install vim
+```
 
 11）IPアドレスの固定
 /etc/dhcpcd.confの末尾に以下を追記
@@ -81,6 +88,14 @@ static ip_address=192.168.100.161/24
 ```
 ※161は機体番号に従い変更する
 
+12）IPv6の無効化
+
+/etc/sysctl.conf
+```
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.default.disable_ipv6 = 1
+```
+
 ネットワークを再起動
 ```
 sudo reboot
@@ -88,7 +103,7 @@ sudo reboot
 
 ・ユーザの追加と自動ログイン
 
-12）ユーザの追加
+13）ユーザの追加
 ```
 sudo adduser cit
 sudo vi /etc/sudoers
@@ -98,13 +113,13 @@ sudo vi /etc/sudoers
 cit ALL=(ALL) NOPASSWD: ALL
 ```
 
-13）rootのパスワードを設定
+14）rootのパスワードを設定
 ```
 sudo passwd root
 cit161 (ロボットの番号)
 ```
 
-14）自動ログイン
+15）自動ログイン
 ```
 sudo vi /etc/lightdm/lightdm.conf
 ```
@@ -114,14 +129,14 @@ autologin-user=cit
 autologin-user-timeout=0
 ```
 
-15）再起動
+16）再起動
 ```
 sudo reboot
 ```
 
 ・VINO(VNCサーバ)の設定  
 
-16）VINOのインストールと設定
+17）VINOのインストールと設定
 ```
 sudo apt-get install vino dconf-editor
 
@@ -129,9 +144,9 @@ DISPLAY=:0.0 dconf-editor
 ```
 
 dconfEditor の左側のツリーの画面で
-[org]->[gnome]->[desktop]->[remote-access]をクリック
-[prompt-enabled]のチェックを外す
-[require-encryption]のチェックを外す
+[org]->[gnome]->[desktop]->[remote-access]をクリック  
+[prompt-enabled]のチェックを外す  
+[require-encryption]のチェックを外す  
 
 ```
 mkdir -p /home/pi/.config/autostart/
@@ -148,7 +163,7 @@ Terminal=false
 Hidden=false
 ```
 
-17）解像度の変更
+18）解像度の変更
 ```
 sudo vi /boot/config.txt
 ```
@@ -160,10 +175,10 @@ framebuffer_height=1024
 
 ・カメラの設定
 
-18）video0を起動時に認識  
+19）video0を起動時に認識  
 /etc/modules に bcm2835_v4l2 を追加
 
-19）カメラの向きを反転  
+20）カメラの向きを反転  
 /etc/rc.localのexit 0の前に以下を追加
 ```
 v4l2-ctl --set-ctrl horizontal_flip=1
@@ -172,7 +187,7 @@ v4l2-ctl --set-ctrl vertical_flip=1
 
 ・シリアル通信の設定
 
-20）GPIOのシリアル設定
+21）GPIOのシリアル設定  
 （カーネルパニックを起こすことがあるので，その場合はSDカードをWindowsに挿して書き換えて下さい）
 `/boot/config.txt`の末尾にこの行を追記
 ```
@@ -184,10 +199,28 @@ dtoverlay=pi3-disable-bt
 
 ・ビルドに必要なソフトウェア・ライブラリのインストール
 
-21)インストール（時間がかかります）
-sudo apt-get install build-essential cmake-gui cmake-curses-gui swig zeroc-ice35 libboost-all-dev libv4l-dev screen libeigen3-dev libqt4-dev python2.7-dev libopencv-dev python-espeak python-pygame libsdl1.2-dev ruby git libusb-dev libftdi-dev
+22）インストール（時間がかかります）
+```
 
------
+sudo apt-get update
+
+sudo apt-get upgrade
+
+sudo apt-get install build-essential cmake-gui cmake-curses-gui swig zeroc-ice35 libboost-all-dev libv4l-dev screen libeigen3-dev libqt4-dev python2.7-dev libopencv-dev python-espeak python-pygame libsdl1.2-dev ruby git libusb-dev libftdi-dev
+```
+
+23）ファイルの取得  
+（内部のみアクセスできます．公開できるバージョンを現在開発中）
+```
+git clone https://github.com/citbrains/citbrains-humanoid/
+```
+
+24）
+
+
+ーーーーー
+
+
 
 
 170103 暫定バージョン　（最低限の動作確認ずみ）
