@@ -6,7 +6,6 @@
 http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/raspbian-2016-09-28/
 
 ２）SDカードをフォーマット  
-SD Card Fomatterを使用
 
 ３）DD for windowsを使用して書き込み
 
