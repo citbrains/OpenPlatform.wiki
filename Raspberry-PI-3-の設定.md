@@ -2,17 +2,20 @@
 
 作業
 
-１）Raspbian 2016/09/28(1.4GB)をダウンロード  
+１）最低でも16GBのmicroSD(class10)を用意  
+　　SDカードスロットのあるPC，microSDをSDカードに変換するアダプタを用意する
+
+２）Raspbian 2016/09/28(1.4GB)をダウンロード  
 http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/raspbian-2016-09-28/
 
-２）`2016-09-23-raspbian-jessie.zip`を解凍  
+３）`2016-09-23-raspbian-jessie.zip`を解凍  
 　　`2016-09-23-raspbian-jessie.img`が生成される
 
-３）microSDカードをフォーマット
+４）microSDカードをフォーマット
 
-４）[DD for windows](http://www.si-linux.co.jp/techinfo/index.php?DD%20for%20Windows)を使用して`2016-09-23-raspbian-jessie.img`を書き込み
+５）[DD for windows](http://www.si-linux.co.jp/techinfo/index.php?DD%20for%20Windows)を使用して`2016-09-23-raspbian-jessie.img`を書き込み
 
-５）microSDカードをRaspberry PI 3に挿して起動
+６）microSDカードをRaspberry PI 3に挿して起動
 
 ■エディタのインストール（後の作業を行いやすくするため）  
 ```sudo apt-get install vim```
