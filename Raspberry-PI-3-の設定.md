@@ -5,11 +5,14 @@
 １）Raspbian 2016/09/28(1.4GB)をダウンロード  
 http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/raspbian-2016-09-28/
 
-２）SDカードをフォーマット  
+２）`2016-09-23-raspbian-jessie.zip`を解凍  
+　　`2016-09-23-raspbian-jessie.img`が生成される
 
-３）DD for windowsを使用して書き込み
+３）microSDカードをフォーマット
 
-４）無事起動
+４）[DD for windows](http://www.si-linux.co.jp/techinfo/index.php?DD%20for%20Windows)を使用して`2016-09-23-raspbian-jessie.img`を書き込み
+
+５）microSDカードをRaspberry PI 3に挿して起動
 
 ■エディタのインストール（後の作業を行いやすくするため）  
 ```sudo apt-get install vim```
