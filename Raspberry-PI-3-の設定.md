@@ -1,3 +1,195 @@
+■準備するもの  
+
+必須
+１）Rapberry PI 3 (もしくはそれを内蔵したロボット本体）  
+２）16GB以上のmicroSD(class10), SDカードに変換するアダプタ  
+３）電源 (microUSB, 2A)  通常のUSBは0.5Aであるので気をつける  
+４）SDカードスロットのあるPC  
+５）HDMIのケーブル，ディスプレイ  
+６）USBマウス，キーボード  
+
+あった方が良いもの
+７）(LANケーブル)  
+８）(Raspberry PI用カメラ)  
+
+■手順
+
+・起動用microSD作成
+
+１）Raspbian 2016/09/28(1.4GB)をダウンロード  
+http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/raspbian-2016-09-28/
+
+２）`2016-09-23-raspbian-jessie.zip`を解凍  
+　　`2016-09-23-raspbian-jessie.img`が生成される
+
+３）microSDカードをフォーマット
+
+４）[DD for windows](http://www.si-linux.co.jp/techinfo/index.php?DD%20for%20Windows)を使用して`2016-09-23-raspbian-jessie.img`を書き込み
+
+５）microSDカードをRaspberry PI 3に挿入  
+　　HDMIケーブル，USBキーボード，マウスを接続  
+　　電源用microUSBを接続して起動
+
+・キーボードの設定（必要に応じて）
+
+６）[Preferences]->[Mouse and Keyboard Settings]でキーボードレイアウトを変更
+
+・Rasberry PIの設定
+
+７）`sudo raspi-config`と入力
+[5 Interfacing option]->[Change Locale]->[ja_JP.UTF-8]を選択
+[5 Interfacing option]->[Change Timezone]->[ASIA]->[Tokyo]を選択
+[5 Interfacing option]->[Change Wi-fi Country]->[JP]を選択
+[6 Enable Camera]->[Yes]を選択
+
+・無線LANの接続
+８）右上のアイコンをクリックして接続できるようであれば９）は無視する．
+
+９）無線LANの手動設定
+```
+sudo iwlist wlan0 scan
+```j
+でアクセスポイントのリストが表示される．  
+```
+
+/etc/wpa_supplicant/wpa_supplicant.conf
+```
+にアクセスポイントの情報を記載する．
+
+```
+sudo vi /etc/wpa_supplicant/wpa_supplicant.conf
+
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+country=JP
+
+network={
+        ssid="ESSIDのアドレス"
+        key_mgmt=NONE
+        wep_key0="パスワード"
+}
+```
+
+10）エディタのインストール（後の作業を行いやすくするため）  
+```sudo apt-get install vim```
+
+11）IPアドレスの固定
+/etc/dhcpcd.confの末尾に以下を追記
+```
+interface eth0
+static ip_address=192.168.100.161/24
+```
+※161は機体番号に従い変更する
+
+ネットワークを再起動
+```
+sudo reboot
+```
+
+・ユーザの追加と自動ログイン
+
+12）ユーザの追加
+```
+sudo adduser cit
+sudo vi /etc/sudoers
+```
+・以下を文末に追加
+```
+cit ALL=(ALL) NOPASSWD: ALL
+```
+
+13）rootのパスワードを設定
+```
+sudo passwd root
+cit161 (ロボットの番号)
+```
+
+14）自動ログイン
+```
+sudo vi /etc/lightdm/lightdm.conf
+```
+以下を記述 デフォルトではpiが自動ログインになっている．検索して書き換え．
+```
+autologin-user=cit
+autologin-user-timeout=0
+```
+
+15）再起動
+```
+sudo reboot
+```
+
+・VINO(VNCサーバ)の設定  
+
+16）VINOのインストールと設定
+```
+sudo apt-get install vino dconf-editor
+
+DISPLAY=:0.0 dconf-editor
+```
+
+dconfEditor の左側のツリーの画面で
+[org]->[gnome]->[desktop]->[remote-access]をクリック
+[prompt-enabled]のチェックを外す
+[require-encryption]のチェックを外す
+
+```
+mkdir -p /home/pi/.config/autostart/
+vi /home/cit/.config/autostart/vino.desktop
+
+[Desktop Entry]
+Encoding=UTF-8
+Type=Application
+Name=VINO
+Comment=
+Exec=/usr/lib/vino/vino-server
+StartupNotify=false
+Terminal=false
+Hidden=false
+```
+
+17）解像度の変更
+```
+sudo vi /boot/config.txt
+```
+コメントアウトされているので，以下に変更
+```
+framebuffer_width=1280
+framebuffer_height=1024
+```
+
+・カメラの設定
+
+18）video0を起動時に認識  
+/etc/modules に bcm2835_v4l2 を追加
+
+19）カメラの向きを反転  
+/etc/rc.localのexit 0の前に以下を追加
+```
+v4l2-ctl --set-ctrl horizontal_flip=1
+v4l2-ctl --set-ctrl vertical_flip=1
+```
+
+・シリアル通信の設定
+
+20）GPIOのシリアル設定
+（カーネルパニックを起こすことがあるので，その場合はSDカードをWindowsに挿して書き換えて下さい）
+`/boot/config.txt`の末尾にこの行を追記
+```
+dtoverlay=pi3-disable-bt
+```
+`/boot/cmdline.txt`を編集
+
+`dwc_otg.lpm_enable=0 rpitestmode=1 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait fsck.repair=yes`
+
+・ビルドに必要なソフトウェア・ライブラリのインストール
+
+21)インストール（時間がかかります）
+sudo apt-get install build-essential cmake-gui cmake-curses-gui swig zeroc-ice35 libboost-all-dev libv4l-dev screen libeigen3-dev libqt4-dev python2.7-dev libopencv-dev python-espeak python-pygame libsdl1.2-dev ruby git libusb-dev libftdi-dev
+
+-----
+
+
 170103 暫定バージョン　（最低限の動作確認ずみ）
 
 作業
