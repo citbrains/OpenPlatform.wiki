@@ -1,6 +1,6 @@
-内部のメンバ向けの情報です．  
-外部の方は一部データにアクセスできません．  
-（公開バージョンを現在開発中，2018年公開予定）  
+内部のメンバ向けの情報です．
+外部の方は一部データにアクセスできません．
+（公開バージョンを現在開発中，2018年公開予定）
 
 ■準備するもの  
 
@@ -194,29 +194,43 @@ v4l2-ctl --set-ctrl vertical_flip=1
 dtoverlay=pi3-disable-bt
 ```
 `/boot/cmdline.txt`を編集
-
-`dwc_otg.lpm_enable=0 rpitestmode=1 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait fsck.repair=yes`
+```
+dwc_otg.lpm_enable=0 rpitestmode=1 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait fsck.repair=yes plymouth.ignore-serial-consoles
+```
 
 ・ビルドに必要なソフトウェア・ライブラリのインストール
 
-22）インストール（時間がかかります）
+22）eigen3の環境設定
+
+`/etc/profile`に下記の行を追記
+```
+export EIGEN3_INCLUDE_DIR="/usr/include/eigen3"
+```
+
+23）インストール（時間がかかります）
 ```
 
 sudo apt-get update
 
 sudo apt-get upgrade
 
-sudo apt-get install build-essential cmake-gui cmake-curses-gui swig zeroc-ice35 libboost-all-dev libv4l-dev screen libeigen3-dev libqt4-dev python2.7-dev libopencv-dev python-espeak python-pygame libsdl1.2-dev ruby git libusb-dev libftdi-dev
+sudo apt-get install build-essential cmake-gui cmake-curses-gui swig zeroc-ice35 libboost-all-dev libv4l-dev screen libeigen3-dev libqt4-dev python2.7-dev libopencv-dev python-espeak python-pygame libsdl1.2-dev ruby git libusb-dev libftdi-dev xdg-user-dirs-gtk-update
+```
+ただし，ディレクトリ名は英語にする
+```
+LANG=C xdg-user-dirs-gtk-update
 ```
 
-23）ファイルの取得  
+24）ファイルの取得  
 （内部のみアクセスできます．公開できるバージョンを現在開発中）
 ```
-git clone https://github.com/citbrains/citbrains-humanoid/
+git clone https://github.com/citbrains/citbrains_humanoid
 ```
 
-24）
-
+25）ブランチの切替（暫定）
+```
+git branch shimoyoshi_robot2 origin/shimoyoshi_robot2
+```
 
 ーーーーー
 
