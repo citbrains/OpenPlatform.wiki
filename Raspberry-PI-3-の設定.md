@@ -1,8 +1,8 @@
-内部のメンバ向けの情報です．
-外部の方は一部データにアクセスできません．
+内部のメンバ向けの情報です．  
+外部の方は一部データにアクセスできません．  
 （公開バージョンを現在開発中，2018年公開予定）
 
-■準備するもの  
+# ■準備するもの  
 
 必須
 １）Rapberry PI 3 (もしくはそれを内蔵したロボット本体）  
@@ -16,9 +16,9 @@
 ７）(LANケーブル)  
 ８）(Raspberry PI用カメラ)  
 
-■手順
+# ■手順
 
-・起動用microSD作成
+### ・起動用microSD作成
 
 １）Raspbian 2016/09/28(1.4GB)をダウンロード  
 http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/raspbian-2016-09-28/
@@ -34,11 +34,11 @@ http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/raspbian-2016-09-28/
 　　HDMIケーブル，USBキーボード，マウスを接続  
 　　電源用microUSBを接続して起動
 
-・キーボードの設定（必要に応じて）
+### ・キーボードの設定（必要に応じて）
 
 ６）[Preferences]->[Mouse and Keyboard Settings]でキーボードレイアウトを変更
 
-・Rasberry PIの設定
+### ・Rasberry PIの設定
 
 ７）`sudo raspi-config`と入力  
 [5 Interfacing option]->[Change Locale]->[ja_JP.UTF-8]を選択  
@@ -46,7 +46,7 @@ http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/raspbian-2016-09-28/
 [5 Interfacing option]->[Change Wi-fi Country]->[JP]を選択  
 [6 Enable Camera]->[Yes]を選択  
 
-・無線LANの接続
+### ・無線LANの接続
 
 ８）右上のアイコンをクリックして接続できるようであれば９）は無視する．
 
@@ -101,14 +101,14 @@ net.ipv6.conf.default.disable_ipv6 = 1
 sudo reboot
 ```
 
-・ユーザの追加と自動ログイン
+### ・ユーザの追加と自動ログイン
 
 13）ユーザの追加
 ```
 sudo adduser cit
 sudo vi /etc/sudoers
 ```
-・以下を文末に追加
+以下を文末に追加
 ```
 cit ALL=(ALL) NOPASSWD: ALL
 ```
@@ -134,7 +134,7 @@ autologin-user-timeout=0
 sudo reboot
 ```
 
-・VINO(VNCサーバ)の設定  
+### ・VINO(VNCサーバ)の設定  
 
 17）VINOのインストールと設定
 ```
@@ -173,7 +173,7 @@ framebuffer_width=1280
 framebuffer_height=1024
 ```
 
-・カメラの設定
+### ・カメラの設定
 
 19）video0を起動時に認識  
 /etc/modules に bcm2835_v4l2 を追加
@@ -185,7 +185,7 @@ v4l2-ctl --set-ctrl horizontal_flip=1
 v4l2-ctl --set-ctrl vertical_flip=1
 ```
 
-・シリアル通信の設定
+### ・シリアル通信の設定
 
 21）GPIOのシリアル設定  
 （カーネルパニックを起こすことがあるので，その場合はSDカードをWindowsに挿して書き換えて下さい）
@@ -198,7 +198,7 @@ dtoverlay=pi3-disable-bt
 dwc_otg.lpm_enable=0 rpitestmode=1 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait fsck.repair=yes plymouth.ignore-serial-consoles
 ```
 
-・ビルドに必要なソフトウェア・ライブラリのインストール
+### ・ビルドに必要なソフトウェア・ライブラリのインストール
 
 22）eigen3の環境設定
 
@@ -220,6 +220,7 @@ sudo apt-get install build-essential cmake-gui cmake-curses-gui swig zeroc-ice35
 ```
 LANG=C xdg-user-dirs-gtk-update
 ```
+### ・実行ファイルの作成
 
 24）ファイルの取得  
 （内部のみアクセスできます．公開できるバージョンを現在開発中）
