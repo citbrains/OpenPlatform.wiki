@@ -233,6 +233,8 @@ git clone https://github.com/citbrains/citbrains_humanoid
 git branch shimoyoshi_robot2 origin/shimoyoshi_robot2
 ```
 
+動作確認終了(17/01/28)
+
 ーーーーー
 
 
