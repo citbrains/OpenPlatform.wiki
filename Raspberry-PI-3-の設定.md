@@ -41,11 +41,11 @@ http://ftp.jaist.ac.jp/pub/raspberrypi/raspbian/images/raspbian-2016-09-28/
 ### ・Rasberry PIの設定
 
 ７）`sudo raspi-config`と入力  
-[5 Interfacing option]->[Change Locale]->[ja_JP.UTF-8]を選択  
-[5 Interfacing option]->[Change Timezone]->[ASIA]->[Tokyo]を選択  
-[5 Interfacing option]->[Change Wi-fi Country]->[JP]を選択  
+[4 Localization Options]->[Change Locale]->[ja_JP.UTF-8]を選択  
+[4 Localization Options]->[Change Timezone]->[ASIA]->[Tokyo]を選択  
+[4 Localization Options]->[Change Wi-fi Country]->[JP]を選択  
+[5 Interfacing option]->[P5 I2C]->[Yes]を選択  
 [6 Enable Camera]->[Yes]を選択  
-
 ### ・無線LANの接続
 
 ８）右上のアイコンをクリックして接続できるようであれば９）は無視する．
@@ -232,6 +232,8 @@ git clone https://github.com/citbrains/citbrains_humanoid
 ```
 git branch shimoyoshi_robot2 origin/shimoyoshi_robot2
 ```
+
+26) ビルド，設定ファイルのコピー
 
 動作確認終了(17/01/28)
 
