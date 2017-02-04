@@ -235,6 +235,19 @@ git branch shimoyoshi_robot2 origin/shimoyoshi_robot2
 
 26) ビルド，設定ファイルのコピー
 
+27) vimの設定（好みに応じて）
+```
+vi ~/.vimrc
+
+set encoding=utf-8
+set fileencodings=iso-2022-jp,cp932,sjis,euc-jp,utf-8
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
+set autoindent
+set smartindent
+```
+
 動作確認終了(17/01/28)
 
 ーーーーー
