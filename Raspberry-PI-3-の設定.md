@@ -415,3 +415,24 @@ sudo apt-get install luvcview
 v4l2-ctl --set-ctrl horizontal_flip=1
 v4l2-ctl --set-ctrl vertical_flip=1
 ```
+### ・WiringPiのインストール
+■GPIOを制御するには必要
+```
+$ git clone git://git.drogon.net/wiringPi
+$ cd wiringPi
+$ ./build
+```
+■以下を打ってエラーが出ずにバージョンが出てきたら成功
+```
+$ gpio -v
+```
+■スイッチの確認方法
+
+GPIO_NUMをプルアップ
+```
+$ gpio -g mode ${GPIO_NUM} up
+```
+状態確認
+```
+$ gpio -g read ${GPIO_NUM}
+```
