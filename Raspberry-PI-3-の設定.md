@@ -436,3 +436,9 @@ $ gpio -g mode ${GPIO_NUM} up
 ```
 $ gpio -g read ${GPIO_NUM}
 ```
+初期状態ではcitユーザはGPIOの権限がないため制御ができず、root権限を使わないと出来な。
+citユーザにGPIOの権限を渡すには以下の通りにやる。
+```
+$ sudo gpasswd -a cit gpio
+$ sudo reboot
+```
