@@ -214,7 +214,7 @@ sudo apt-get update
 
 sudo apt-get upgrade
 
-sudo apt-get install build-essential cmake-gui cmake-curses-gui swig zeroc-ice35 libboost-all-dev libv4l-dev screen libeigen3-dev libqt4-dev python2.7-dev libopencv-dev python-espeak python-pygame libsdl1.2-dev ruby git libusb-dev libftdi-dev xdg-user-dirs-gtk-update
+sudo apt-get install build-essential cmake-gui cmake-curses-gui swig zeroc-ice35 libboost-all-dev libv4l-dev screen libeigen3-dev libqt4-dev python2.7-dev libopencv-dev python-espeak python-pygame libsdl1.2-dev ruby git libusb-dev libftdi-dev xdg-user-dirs-gtk-update libyaml-cpp-dev
 ```
 ただし，ディレクトリ名は英語にする
 ```
